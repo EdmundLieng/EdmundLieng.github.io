@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modular Firearm-Disposal Kiosk | Edmund Lieng</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+<div class="wrap">
+<a class="brand" href="index.html">Edmund Lieng</a>
+<nav class="nav-links" aria-label="Main"><a href="index.html#projects">← All projects</a></nav>
+</div>
+</header>
+
+<main>
+<div class="wrap cs-head">
+<p class="eyebrow">Product design · Senior capstone</p>
+<h1>A Public Kiosk That Destroys Unwanted Firearms on the Spot</h1>
+<p class="summary">People who want to get rid of a firearm have few options that guarantee it’s actually destroyed. We designed a transportable, modular kiosk that accepts any firearm, keeps the user well away from the machinery, and shreds the firearm to scrap in line with ATF destruction guidelines.</p>
+<div class="meta">
+<div><span>Course</span><span>ME 450 · Senior Design</span></div>
+<div><span>Timeline</span><span>Winter 2024</span></div>
+<div><span>Team</span><span>Edmund Lieng, Jennifer Park</span></div>
+<div><span>Sponsor</span><span>David Humphreys, University of Oxford</span></div>
+<div><span>Tools</span><span>SolidWorks · 3D printing · laser cutting</span></div>
+</div>
+<div class="actions"><a class="btn ghost" href="reports/firearm-disposal-kiosk-report.pdf" download="Lieng-Park-Firearm-Disposal-Kiosk-Report.pdf">Download full report (PDF, 19 MB)</a><a class="btn ghost" href="https://doi.org/10.7302/23366" target="_blank" rel="noopener">View published report (DOI)</a></div>
+</div>
+
+<div class="wrap cs-hero">
+<figure>
+<img src="images/kiosk-labeled.jpg" alt="Cutaway render of the kiosk showing the piston, ramp, shredder cover, shredder, display slot, kiosk opening and maintenance hatch" width="937" height="583">
+<figcaption>Final design with a transparent shell, showing the seven key components.</figcaption>
+</figure>
+</div>
+
+<div class="cs-body">
+<div class="wrap">
+
+<section class="step">
+<div class="step-label"><span class="num">01</span><h2>The problem</h2></div>
+<div class="step-content">
+<p>Today’s disposal routes all have gaps. Firearms from police buyback events go to third-party services that only have to destroy the receiver and may resell the other parts, and nothing is destroyed on the spot. Destroying a firearm yourself per ATF guidelines (cutting, melting, crushing or shredding) needs industrial equipment most people don’t have.</p>
+<p>Our goal: a safe, publicly accessible product that completely destroys a firearm in front of its owner, so no component goes back into circulation.</p>
+</div>
+</section>
+
+<section class="step">
+<div class="step-label"><span class="num">02</span><h2>Requirements</h2></div>
+<div class="step-content">
+<ul>
+<li><b>Safe:</b> the destruction mechanism stays far from the user, and the shell resists an accidental discharge (target: NIJ 0108.01 Level IV).</li>
+<li><b>Accepts any firearm,</b> up to 45″ long, 16″ wide and 4″ thick (the largest common firearm), and stores the waste.</li>
+<li><b>Destroys per ATF guidelines</b> by shredding, melting or crushing.</li>
+<li><b>Mobile:</b> fits within a shipping-container footprint and can be hauled by a semi-truck.</li>
+<li><b>Modular,</b> with readily available replacement parts.</li>
+</ul>
+</div>
+</section>
+
+<section class="step">
+<div class="step-label"><span class="num">03</span><h2>Key design decisions</h2></div>
+<div class="step-content">
+<p><b>Shredding over melting or crushing.</b> Melting needs a furnace above 1,604 °C (to handle Grade 5 titanium), with high cost, energy use and cycle time. Crushing leaves bulky waste about the size of the original firearm. Shredding produces small, easily stored scrap, and shredder blades are off-the-shelf replacement parts.</p>
+<p><b>Sizing the shredder.</b> We designed for the strongest material that might come through: Grade 5 titanium (830 MPa yield). Its shear yield via von Mises is 479 MPa, or 719 MPa with a 1.5 safety factor. From manufacturer specs (power, RPM, blade geometry) we calculated the shear stress each candidate shredder can apply:</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Shredder</th><th>Power</th><th>Blade thickness</th><th>Applied shear stress</th><th>vs. 719 MPa</th></tr></thead>
+<tbody>
+<tr><td>Taskmaster TM1600</td><td>10–20 HP</td><td>13 mm</td><td>744 – 1,655 MPa</td><td class="pass">Meets</td></tr>
+<tr><td>Taskmaster TM1600</td><td>10–20 HP</td><td>19 mm</td><td>496 – 1,103 MPa</td><td class="inc">Only at higher power</td></tr>
+<tr><td>FTS-500</td><td>10 HP</td><td>20 mm</td><td>1,571 MPa</td><td class="pass">Meets</td></tr>
+</tbody>
+</table>
+</div>
+<p>Teeth are staggered on the shaft so only one tooth per shaft contacts the firearm at a time, which keeps the applied shear stress from dropping.</p>
+<p><b>Feed the firearm vertically.</b> A piston-driven ramp tilts the firearm upright before it drops into the shredder. That shrinks the cross-section the shredder has to swallow, so a much smaller shredder fits.</p>
+<div class="figs">
+<figure><img src="images/kiosk-ramp.jpg" alt="Ramp assembly with piston, shredder cover and shredder"><figcaption>Ramp assembly: piston, ramp, shredder cover and shredder.</figcaption></figure>
+<figure><img src="images/kiosk-vertical-feed.jpg" alt="Side view of the ramp raised so the firearm enters the shredder vertically"><figcaption>The raised ramp drops the firearm into the shredder vertically.</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section class="step">
+<div class="step-label"><span class="num">04</span><h2>How it works</h2></div>
+<div class="step-content">
+<ul>
+<li>The user interacts with the display, the kiosk door unlocks, and they slide the firearm, barrel first, through the deposit opening (16″ wide × 4″ tall) onto the intake ramp.</li>
+<li>Nothing inside moves until sensors confirm the door is closed and the user confirms destruction. If they change their mind, a conveyor on the ramp returns the firearm.</li>
+<li>On confirmation, the shredder cover lifts, the ramp tilts and the firearm drops vertically into the shredder.</li>
+<li>Scrap falls into an off-the-shelf 2,000 lb bulk container with forklift access, emptied by staff through a locked maintenance hatch.</li>
+</ul>
+<div class="figs">
+<figure><img src="images/kiosk-insert.jpg" alt="Diagram showing where the firearm is inserted and where it rests on the intake ramp"><figcaption>Insertion through the kiosk opening onto the intake ramp.</figcaption></figure>
+<figure><img src="images/kiosk-hatch.jpg" alt="Kiosk with the maintenance hatch open for emptying firearm waste"><figcaption>Locked maintenance hatch for emptying the waste container.</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section class="step">
+<div class="step-label"><span class="num">05</span><h2>Verification</h2></div>
+<div class="step-content">
+<p>We verified the requirements by analysis and by measuring the full-size CAD model:</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Requirement</th><th>Target</th><th>Result</th><th></th></tr></thead>
+<tbody>
+<tr><td>Fits inside a shipping container</td><td>≤ 8′ W × 40′ L × 13′6″ H</td><td>60″ W × 86″ L × 84″ H</td><td class="pass">Pass</td></tr>
+<tr><td>Safe distance from user to shredder</td><td>≥ 60″ (twice an adult’s ~30″ arm reach)</td><td>77″ from opening to shredder</td><td class="pass">Pass</td></tr>
+<tr><td>Accepts any firearm</td><td>Ramp ≥ 45″ long; opening ≥ 16″ wide × 4″ tall</td><td>Ramp 60.5″ long; opening 16″ wide × 4″ tall</td><td class="pass">Pass</td></tr>
+<tr><td>Destroys per ATF guidelines</td><td>Shear stress &gt; 719 MPa</td><td>Up to 1,655 MPa</td><td class="pass">Pass</td></tr>
+<tr><td>Stores waste</td><td>&gt; 150 firearms</td><td>2,000 lb-capacity container (~235 rifles at ~8.5 lb each)</td><td class="pass">Pass</td></tr>
+<tr><td>Modular</td><td>&gt; 2 replaceable parts</td><td>Off-the-shelf shredder blades and waste container</td><td class="pass">Pass</td></tr>
+<tr><td>Bullet resistant</td><td>NIJ 0108.01 Level IV</td><td>Level III panel (Armorcore, UL752 Level 8)</td><td class="fail">Fail</td></tr>
+<tr><td>Transportable by semi-truck</td><td>&lt; 45,000 lb</td><td>Weight analysis not completed</td><td class="inc">Incomplete</td></tr>
+</tbody>
+</table>
+</div>
+<p>No purchasable Level IV material fit the application, and we couldn’t ballistic-test our own. We specified a Level III panel instead, reasoning that military-grade rounds are unlikely to be turned in.</p>
+<figure><img src="images/kiosk-dims.jpg" alt="Drawing views showing the kiosk's overall dimensions"><figcaption>Overall dimensions from the CAD model: 60″ W × 86″ L × 84″ H.</figcaption></figure>
+</div>
+</section>
+
+<section class="step">
+<div class="step-label"><span class="num">06</span><h2>Scale model</h2></div>
+<div class="step-content">
+<p>Even the cheapest shredder we could find (about $250) would have used more than half of our $400 budget. So we built a 1:10 scale model from 3D-printed parts and a laser-cut clear acrylic shell to demonstrate the full sequence of insertion, vertical feed and waste removal.</p>
+<div class="figs">
+<figure><img src="images/kiosk-scale-model.jpg" alt="1:10 scale model with clear acrylic shell and red 3D-printed internals"><figcaption>1:10 scale model: 3D-printed mechanism inside a laser-cut acrylic shell.</figcaption></figure>
+<figure><img src="images/kiosk-scale-front.jpg" alt="Front of the scale model showing the kiosk door and display"><figcaption>Kiosk face with display slot and deposit opening.</figcaption></figure>
+</div>
+<p>Building it changed the design. It’s where the piston-lifted ramp came from, and where we added the shredder cover that physically separates the user from the blades. It also pushed us to split large parts into smaller swappable ones for maintenance.</p>
+</div>
+</section>
+
+<section class="step">
+<div class="step-label"><span class="num">07</span><h2>What I learned</h2></div>
+<div class="step-content">
+<ul>
+<li>Buying proven components (shredder, bulk container, ballistic panels) made the design cheaper to build and maintain, and shifted the engineering effort to integration and safety.</li>
+<li>A cheap physical model answered layout questions that the CAD alone didn’t.</li>
+<li>Reporting a failed requirement honestly, with the reasoning behind the trade-off, is part of good verification.</li>
+</ul>
+</div>
+</section>
+
+</div>
+</div>
+</main>
+
+<footer class="wrap cs-foot">
+<a class="back" href="index.html#projects">← Back to all projects</a>
+<a class="btn" href="titan.html">Next: Titan Submersible Implosion Study →</a>
+</footer>
+
+<script src="downloads.js"></script>
+</body>
+</html>

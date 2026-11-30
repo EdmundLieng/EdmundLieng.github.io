@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Titan Submersible Implosion Study | Edmund Lieng</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+<div class="wrap">
+<a class="brand" href="index.html">Edmund Lieng</a>
+<nav class="nav-links" aria-label="Main"><a href="index.html#projects">← All projects</a></nav>
+</div>
+</header>
+
+<main>
+<div class="wrap cs-head">
+<p class="eyebrow">Analysis · FEA</p>
+<h1>Modeling the Loading on OceanGate’s Titan Submersible</h1>
+<p class="summary">The Titan imploded at roughly 3,345 m on its way to the Titanic wreck in June 2023. We rebuilt the pressure vessel in SolidWorks and ran static, strain and eigenvalue-buckling analyses in Ansys to find where — and how — the carbon-fiber hull was most likely to fail.</p>
+<div class="meta">
+<div><span>Course</span><span>ME 519 · Theory of Plasticity</span></div>
+<div><span>Timeline</span><span>Fall 2024</span></div>
+<div><span>Team</span><span>Edmund Lieng, Aditya Madhukar</span></div>
+<div><span>Tools</span><span>SolidWorks · Ansys</span></div>
+</div>
+<div class="actions"><a class="btn ghost" href="reports/titan-fea-report.pdf" download="Lieng-Madhukar-Titan-FEA-Report.pdf">Download full report (PDF, 11 MB)</a></div>
+</div>
+
+<div class="wrap cs-hero">
+<figure>
+<img src="images/titan-hero.jpg" alt="Ansys plot of von Mises equivalent elastic strain concentrated on the top and bottom of the carbon-fiber hull" width="1300" height="999">
+<figcaption>Von Mises equivalent elastic strain: deformation concentrates in the carbon-fiber hull, especially its top and bottom faces.</figcaption>
+</figure>
+</div>
+
+<div class="cs-body">
+<div class="wrap">
+
+<section class="step">
+<div class="step-label"><span class="num">01</span><h2>The problem</h2></div>
+<div class="step-content">
+<p>On June 18, 2023, OceanGate’s Titan lost contact 1 hr 45 min into a dive and was later found about 500 m from the Titanic wreck, having imploded at an estimated 3,345 m. The leading theory is structural failure of its carbon-fiber-reinforced plastic (CFRP) hull — a material choice that had been widely criticized.</p>
+<p>Our question: under the hydrostatic load at the implosion depth, where does stress and strain concentrate in the hull assembly, and how close is the structure to buckling?</p>
+</div>
+</section>
+
+<section class="step">
+<div class="step-label"><span class="num">02</span><h2>CAD model</h2></div>
+<div class="step-content">
+<p>We started from an approximate assembly published by BW Engineering on GrabCAD and stripped out everything that doesn’t carry the pressure load — camera scopes, thrusters, the thin rear fairing — since damage to those parts could not have caused the hull to implode. The remaining parts were rebuilt to match the vessel’s published dimensions and re-mated so they would mesh cleanly in Ansys.</p>
+<ul>
+<li><b>Hull:</b> carbon fiber, 127 mm (5 in) thick</li>
+<li><b>End caps &amp; connection rings:</b> titanium; end caps 80 mm (3.1 in) thick</li>
+<li><b>Viewport:</b> acrylic (PMMA)</li>
+</ul>
+<div class="figs">
+<figure><img src="images/titan-cad.jpg" alt="Simplified SolidWorks assembly of the Titan pressure vessel"><figcaption>Simplified pressure-vessel assembly: CFRP hull, titanium rings and hemispherical end caps, acrylic window.</figcaption></figure>
+<figure><img src="images/titan-mesh.jpg" alt="Uniform finite element mesh applied to the submersible model"><figcaption>Uniform 25 mm mesh — fine enough to resolve the ring joints without excessive solve time.</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section class="step">
+<div class="step-label"><span class="num">03</span><h2>Analysis setup</h2></div>
+<div class="step-content">
+<div class="stats">
+<div class="stat"><b>3,345 m</b><span>Estimated implosion depth</span></div>
+<div class="stat"><b>≈ 33.7 MPa</b><span>External hydrostatic pressure, P = ρgh</span></div>
+<div class="stat"><b>101 kPa</b><span>Internal cabin pressure</span></div>
+</div>
+<ul>
+<li><b>Materials (Ansys library):</b> woven carbon-fiber/epoxy (230 GPa modulus) for the hull; Titanium Grade 4 for the end caps and rings (closest available to the real Grade 3); Acrylic PMMA for the window.</li>
+<li><b>Loads:</b> seawater pressure (ρ = 1,027 kg/m³) at 3,345 m on the outside of the vessel, and a 101 kPa (1 atm) cabin pressure on all inside surfaces.</li>
+<li><b>Assumption:</b> the vessel is treated as static, since its dynamics after losing contact are unknown.</li>
+<li><b>Studies run:</b> maximum principal stress, total deformation, normal elastic strain, von Mises equivalent stress and strain, and eigenvalue buckling (10 modes).</li>
+</ul>
+</div>
+</section>
+
+<section class="step">
+<div class="step-label"><span class="num">04</span><h2>Results</h2></div>
+<div class="step-content">
+<p>Every study pointed to the same weak spot: the joint where the carbon-fiber hull meets the titanium connection rings. That is where the dissimilar materials have to share load, and where principal stress, normal strain and von Mises stress all peaked.</p>
+<div class="figs">
+<figure><img src="images/titan-ring-closeup.jpg" alt="Close-up of normal elastic strain at the titanium ring to carbon fiber joint, with the peak region circled"><figcaption>Normal elastic strain peaks at the titanium ring / CFRP joint (circled).</figcaption></figure>
+<figure><img src="images/titan-vm-stress.jpg" alt="Von Mises equivalent stress plot with maximum values at the titanium ring connections"><figcaption>Von Mises stress reaches its maximum on the titanium ring connections.</figcaption></figure>
+</div>
+<p>The buckling study was the most telling. Ansys returned ten buckling modes, each with a load multiplier: the factor the applied load would have to be multiplied by to buckle the hull in that shape. Modes 2–4 had multipliers near zero, meaning the hull could buckle in those shapes at only a small fraction of the applied pressure.</p>
+<div class="figs wide">
+<figure><img src="images/titan-buckling-mode2.jpg" alt="Load multiplier distribution for buckling mode 2"><figcaption>Buckling mode 2 (mode 3 is the same shape rotated 90°).</figcaption></figure>
+<figure><img src="images/titan-buckling-mode4.jpg" alt="Load multiplier distribution for buckling mode 4"><figcaption>Buckling mode 4.</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section class="step">
+<div class="step-label"><span class="num">05</span><h2>Conclusion</h2></div>
+<div class="step-content">
+<p>The static results point to high tensile stress and strain at the carbon-fiber-to-titanium-ring joint as the most likely initiation site. The buckling results suggest the hull most likely collapsed in modes 2–4, consistent with the widely accepted account of the failure.</p>
+</div>
+</section>
+
+<section class="step">
+<div class="step-label"><span class="num">06</span><h2>Limitations &amp; what I’d do differently</h2></div>
+<div class="step-content">
+<ul>
+<li><b>Static only.</b> We couldn’t model the dive dynamics or the cyclic loading from previous dives. Fatigue in the composite is a likely contributor, but OceanGate never published the data needed to model it.</li>
+<li><b>Approximate materials.</b> The hull used a generic woven-carbon/epoxy card rather than Titan’s actual laminate, and Grade 4 titanium stood in for Grade 3.</li>
+<li><b>Sanity-check the load case.</b> The peak static stresses we reported came out below the applied external pressure, which they physically shouldn’t. Next time I’d verify the load setup against a thick-walled-cylinder hand calculation before trusting the stress magnitudes, and treat the results as showing <i>where</i> stress concentrates rather than how large it is.</li>
+<li><b>Model the laminate.</b> An orthotropic layup with a composite failure criterion (e.g. Tsai-Wu) would say far more about the hull than isotropic von Mises stress.</li>
+</ul>
+</div>
+</section>
+
+</div>
+</div>
+</main>
+
+<footer class="wrap cs-foot">
+<a class="back" href="index.html#projects">← Back to all projects</a>
+<a class="btn" href="evacuation.html">Next: Cruise Ship Evacuation →</a>
+</footer>
+
+<script src="downloads.js"></script>
+</body>
+</html>

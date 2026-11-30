@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cruise Ship Evacuation | Edmund Lieng</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+<div class="wrap">
+<a class="brand" href="index.html">Edmund Lieng</a>
+<nav class="nav-links" aria-label="Main"><a href="index.html#projects">← All projects</a></nav>
+</div>
+</header>
+
+<main>
+<div class="wrap cs-head">
+<p class="eyebrow">Simulation · Research paper</p>
+<h1>Are Cruise Ship Evacuation Rules Stricter Than They Need to Be?</h1>
+<p class="summary">We built our own evacuation models in MATLAB and LAMMPS, based on the social force model and calibrated to IMO guidance, to test whether passenger-vessel exit rules could be relaxed toward building-code levels without making evacuations unsafe.</p>
+<div class="meta">
+<div><span>Course</span><span>ME 570 · Fundamentals of Defects in Materials</span></div>
+<div><span>Timeline</span><span>Winter 2025</span></div>
+<div><span>Authors</span><span>Peichen Fang, Edmund Lieng, Joe Sagan</span></div>
+<div><span>Tools</span><span>MATLAB · LAMMPS · OVITO</span></div>
+</div>
+<div class="actions"><a class="btn ghost" href="reports/cruise-ship-evacuation-paper.pdf" download="Fang-Lieng-Sagan-Cruise-Ship-Evacuation-Paper.pdf">Download full paper (PDF, 1.6 MB)</a></div>
+</div>
+
+<div class="wrap cs-hero">
+<figure>
+<img src="images/evac-times-chart.png" alt="Bar chart of total evacuation time for five test runs, all well below the 900-second benchmark" width="1440" height="736">
+<figcaption>All five scenarios cleared the atrium well inside the 15-minute benchmark (chart made from the paper’s MATLAB results).</figcaption>
+</figure>
+</div>
+
+<div class="cs-body">
+<div class="wrap">
+
+<section class="step">
+<div class="step-label"><span class="num">01</span><h2>The question</h2></div>
+<div class="step-content">
+<p>Poor evacuation contributed to the 39 deaths on the Costa Concordia in 2012. Passenger ships are governed by SOLAS and the IMO’s Fire Safety Systems Code, which are much stricter than the International Building Code for a comparable space on land. For example, SOLAS requires 900 mm minimum exit widths versus 813 mm, and 2 m² of floor per person versus 0.65 m².</p>
+<p>We tested two hypotheses: (1) maritime rules could be eased while keeping an acceptable level of safety, and (2) simple custom models can evaluate evacuation well enough for early-stage design, without expensive dedicated software.</p>
+</div>
+</section>
+
+<section class="step">
+<div class="step-label"><span class="num">02</span><h2>The model</h2></div>
+<div class="step-content">
+<p>Both models are built on Helbing’s social force model: each passenger is pushed toward an exit at a desired speed and repelled by walls and other people. That is the same force-based math molecular dynamics uses for atoms, which is why LAMMPS, a molecular dynamics code, can simulate a crowd.</p>
+<ul>
+<li><b>Space:</b> one open atrium the size of a full main vertical zone (a fire-separated section of the ship): 48 m × 33⅓ m = 1,600 m², the largest SOLAS allows.</li>
+<li><b>Passengers:</b> 80 kg, 1.5 m/s top speed, 0.5 s acceleration time; repulsion strength 2,000 N over a 0.08 m range.</li>
+<li><b>MATLAB:</b> custom loop updating positions and velocities, with exit-capacity and exit-velocity conditions and an optional ship-motion term.</li>
+<li><b>LAMMPS:</b> passengers as atoms with a repulsive Buckingham potential, frozen wall atoms, and deletion regions at the exits; visualized in OVITO.</li>
+<li><b>Pass criterion:</b> the space must be fully evacuated in under 15 minutes, derived from IMO MSC.1/Circ.1533 and published fire-scenario evacuation data.</li>
+</ul>
+<div class="figs">
+<figure><img src="images/evac-calibration.jpg" alt="MATLAB simulation of 100 people leaving a small room through a single exit"><figcaption>MATLAB model running IMO calibration Test 4 (maximum exit flow rate). It passed Tests 4 and 9.</figcaption></figure>
+<figure><img src="images/evac-lammps.jpg" alt="OVITO render of the LAMMPS model with 800 passengers inside a walled room with two exits"><figcaption>LAMMPS setup: 800 passengers, two exits, rendered in OVITO.</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section class="step">
+<div class="step-label"><span class="num">03</span><h2>Test runs</h2></div>
+<div class="step-content">
+<p>A SOLAS-compliant control run, plus four runs that each relaxed one variable to the building-code equivalent. Times are from the MATLAB model:</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Run</th><th>Case</th><th>Passengers</th><th>Exits</th><th>Exits open</th><th>Exit width</th><th>Evacuation time</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Control (SOLAS)</td><td>800</td><td>2</td><td>2</td><td>3.00 m</td><td>177.6 s</td></tr>
+<tr><td>2</td><td>Increased population</td><td>2,461</td><td>2</td><td>2</td><td>3.00 m</td><td>493.2 s</td></tr>
+<tr><td>3</td><td>More exits</td><td>800</td><td>3</td><td>3</td><td>2.00 m</td><td>213.1 s</td></tr>
+<tr><td>4</td><td>Blocked exit</td><td>800</td><td>2</td><td>1</td><td>3.00 m</td><td>321.7 s</td></tr>
+<tr><td>5</td><td>Narrower exits</td><td>800</td><td>2</td><td>2</td><td>1.52 m</td><td>259.5 s</td></tr>
+</tbody>
+</table>
+</div>
+<div class="figs three">
+<figure><img src="images/evac-run1.jpg" alt="Control run at 90 seconds with passengers clustered at two exits"><figcaption>Run 1 (control) at 90 s.</figcaption></figure>
+<figure><img src="images/evac-run2.jpg" alt="Increased population run at 90 seconds with a dense crowd"><figcaption>Run 2 (2,461 passengers) at 90 s.</figcaption></figure>
+<figure><img src="images/evac-run4.jpg" alt="Blocked exit run at 90 seconds with the crowd funneling to one exit"><figcaption>Run 4 (one exit blocked) at 90 s.</figcaption></figure>
+</div>
+<p><b>Ship motions:</b> adding a randomly varying ship-motion force to the control run raised the evacuation time to 195.0 s on average over three trials, about 10% longer. We applied that 10% penalty to every run.</p>
+<div class="figs">
+<figure><img src="images/evac-shipmotion.jpg" alt="MATLAB simulation with ship motion causing the crowd to shift toward one side"><figcaption>With ship motion, the crowd drifts toward whichever side the deck tilts.</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section class="step">
+<div class="step-label"><span class="num">04</span><h2>Findings</h2></div>
+<div class="step-content">
+<div class="stats">
+<div class="stat"><b>≈ 4.5×</b><span>Safety factor (15-min limit ÷ evacuation time) for the SOLAS control run, with ship motion</span></div>
+<div class="stat"><b>≥ 1.5×</b><span>Safety factor for every relaxed scenario</span></div>
+<div class="stat"><b>~10%</b><span>Added evacuation time from ship motion</span></div>
+</div>
+<ul>
+<li>Exit rules could likely move toward building-code levels and still evacuate the space safely, lowering construction costs and design constraints.</li>
+<li>Passenger density is the variable to keep regulated. Tripling the population roughly tripled the evacuation time, so we recommend keeping a minimum of about 1 m² of floor per person.</li>
+<li>The trade-off: in sudden events like grounding or collision (about 2 minutes available), no scenario fully evacuated in time, including the SOLAS-compliant one. Relaxing the rules would increase casualties there, which is a decision for risk managers.</li>
+</ul>
+</div>
+</section>
+
+<section class="step">
+<div class="step-label"><span class="num">05</span><h2>Limitations &amp; next steps</h2></div>
+<div class="step-content">
+<p>The MATLAB model passed calibration and ran every scenario. The LAMMPS model didn’t make it that far: at high crowd densities the repulsive forces got large enough that passengers leaked through the walls (about 10% in the control run), and fast-moving “exited” passengers bounced back into the room before they could be deleted. We ramped the forces in gradually and tried denser and stronger walls; that fixed the start-up spikes but not the leakage.</p>
+<p>Even so, LAMMPS ran faster and visualized better than MATLAB, and its crowd shapes matched the MATLAB results, so the approach looks promising once those issues are solved. Future work: fix the LAMMPS model, add obstructions, smoke and multiple connected spaces.</p>
+</div>
+</section>
+
+</div>
+</div>
+</main>
+
+<footer class="wrap cs-foot">
+<a class="back" href="index.html#projects">← Back to all projects</a>
+<a class="btn" href="figures.html">Next: Custom Action Figure Design →</a>
+</footer>
+
+<script src="downloads.js"></script>
+</body>
+</html>
